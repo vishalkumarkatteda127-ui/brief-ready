@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #FAF9F5;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F3F1EB;
+  --color-line: #E5E1D8;
+  --color-line-strong: #D0CAC0;
+  --color-ink: #172026;
+  --color-ink-secondary: #4E5B65;
+  --color-ink-muted: #6C7881;
+
+  --color-accent: #0F6A63;
+  --color-accent-hover: #0B534E;
+  --color-accent-soft: #ECF5F4;
+  --color-accent-border: #B9DCD8;
+
+  --color-confirmed: #0F6A63;
+  --color-confirmed-bg: #ECF5F4;
+  --color-confirmed-border: #B9DCD8;
+
+  --color-unclear: #8C520A;
+  --color-unclear-bg: #FDF5E6;
+  --color-unclear-border: #E8CD9E;
+
+  --color-missing: #8C2F39;
+  --color-missing-bg: #FBF1F2;
+  --color-missing-border: #E7C3C7;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
